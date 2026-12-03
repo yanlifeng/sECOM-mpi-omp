@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-03",
+  "machine": "p3",
+  "note": "Published extract. The 4800-step timings use the solver launch-to-exit wall clock, and Linux wait4 peak RSS (KiB) for each solver rank in rank order. Sums of process peaks are not node peak memory. The 41339-step section is original serial only.",
+  "source_4800_receipt_sha256": "fd04898506bac7d44360e263a21f79f4fb2309d76ea79eff349625c8789c9460",
+  "development_4800": {
+    "steps": 4800,
+    "history_records": 4,
+    "checked_input_count": 24,
+    "cpu_ids": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35],
+    "byte_comparison": "GNU cmp on six files for every run (including empty heat.dat)",
+    "serial_bytes": {
+      "fort.1002": 36625880,
+      "fort.1006": 5220,
+      "gcmplt.cdf": 23530756,
+      "gcmprt": 32447073,
+      "heat.dat": 0,
+      "startup": 61301924
+    },
+    "serial_sha256": {
+      "fort.1002": "19f62481961523cbbbbf956e34a591ffc7bdbd824f2c3a693a9432fcd2b3078d",
+      "fort.1006": "3f93cd801fac8be8b778a1479df36a84db11bfff0ca8d3cac4d50daacd47cb8e",
+      "gcmplt.cdf": "dd8d0c9b994da65534170e9dfc08ff41557acb2ab44d2f7351979f506bdfc236",
+      "gcmprt": "cd38a7b9585f89544a7f17b3bb494d1846e9188f437960511bd4fa12e20953d0",
+      "heat.dat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "startup": "b315f124a452c70661b517b53e68bb4eecc90a07c8cdb1bac322eb672423d93e"
+    },
+    "binary_sha256": [
+      {
+        "binary": "original-serial",
+        "sha256": "11a7f275e0dca7bd85176c22bdc16163a2080e3980f08a8bdae5beb443633d26"
+      },
+      {
+        "binary": "r014",
+        "sha256": "8398560238451a7114df8ccd47917751a8b56a6b2aea515ed5a2f4eb3f40cf65"
+      },
+      {
+        "binary": "r18-rank0",
+        "sha256": "8ec7732f1d3094012468921e66fe2a725e8052b3d8a3394b1bd034666a6cbe97"
+      },
+      {
+        "binary": "r18-worker",
+        "sha256": "809c7d177d181c942629e78a024ed57e553a56b1c5cdbe9bc608fa56d7664c05"
+      }
+    ],
+    "runs": [
+      {
+        "version": "r014",
+        "elapsed_s": 13.378119092434645,
+        "rank_peak_KiB": [273932, 259680, 270316, 268496, 268468, 268176, 271136, 261140, 259904, 261452, 259692, 265968, 259928, 259760, 269188, 266076, 269484, 259896, 268728, 269412, 269276, 269320, 268524, 269368, 268464, 259884, 269188, 259816, 269412, 268228, 269464, 269252]
+      },
+      {
+        "version": "r18",
+        "elapsed_s": 12.467245118692517,
+        "rank_peak_KiB": [266836, 37264, 37644, 37692, 38416, 37148, 37528, 37164, 37256, 36772, 37064, 36960, 38268, 37208, 36944, 39280, 38992, 38844, 37348, 36936, 38652, 36856, 39028, 38816, 41448, 38440, 37196, 36880, 38488, 38944, 37012, 35824]
+      },
+      {
+        "version": "r18",
+        "elapsed_s": 12.511385662481189,
+        "rank_peak_KiB": [265916, 36552, 36664, 37152, 37784, 36700, 37016, 37092, 41120, 36452, 36800, 36832, 38300, 37144, 36660, 39088, 38688, 36076, 36700, 36732, 37920, 36300, 37032, 36644, 37456, 36068, 36940, 36352, 37808, 36348, 36520, 37664]
+      },
+      {
+        "version": "r014",
+        "elapsed_s": 12.888895682990551,
+        "rank_peak_KiB": [272028, 266840, 260012, 261656, 269012, 264216, 268540, 259908, 273168, 269276, 271312, 268252, 270412, 271116, 269340, 269268, 269424, 269076, 269008, 273020, 269168, 259924, 272872, 269296, 268348, 269472, 269116, 273884, 271048, 273688, 261140, 273284]
+      },
+      {
+        "version": "r014",
+        "elapsed_s": 13.034282755106688,
+        "rank_peak_KiB": [258800, 262280, 264924, 274848, 276292, 267216, 277728, 266152, 266396, 264844, 259940, 264632, 266372, 261436, 266352, 266100, 259740, 276520, 261488, 267352, 267076, 266064, 266104, 266428, 267212, 268628, 266308, 271236, 278668, 266172, 276748, 266344]
+      },
+      {
+        "version": "r18",
+        "elapsed_s": 12.046541286632419,
+        "rank_peak_KiB": [267260, 37040, 37696, 37468, 38436, 37176, 39328, 37416, 37360, 36656, 37160, 37304, 38580, 39072, 37020, 37140, 39208, 36300, 37292, 36852, 38400, 38732, 37204, 36720, 43388, 36336, 37368, 36932, 40288, 38916, 37340, 35800]
+      }
+    ]
+  },
+  "serial_only_41339": {
+    "steps": 41339,
+    "history_records": 34,
+    "successful_end": true,
+    "checked_input_count": 24,
+    "forcing_sha256": "86edb7dce621046100f3abc17d64cf03600a9cba498b1382ce45221a806503d4",
+    "serial_binary_sha256": "11a7f275e0dca7bd85176c22bdc16163a2080e3980f08a8bdae5beb443633d26",
+    "run_data_sha256": "326bdf4830769ac0b5097bc68e3f31b4df096ed386ef96d504df80c9fe9645bc",
+    "mpi_6_file_comparison": "not verified",
+    "outputs": {
+      "fort.1002": {
+        "bytes": 311319980,
+        "sha256": "83691f46c185d65b0a4704d9e5058c7f7eb77354d18fe4f316250cc96c776b9c"
+      },
+      "fort.1006": {
+        "bytes": 44370,
+        "sha256": "d39b7da987b76a381d51cdac91b6a9e9abebdcb51d8f5fd66fa58999f4a2d14b"
+      },
+      "gcmplt.cdf": {
+        "bytes": 98370076,
+        "sha256": "413e39981178ce1cc5afbb7858b22f2249a5bbf6b458cfc47aeb7ab2e46a0e2d"
+      },
+      "gcmprt": {
+        "bytes": 37540533,
+        "sha256": "2f8316434bdd269115a6a9d93de05a653e41638f52abf1ddae22d46014fd6844"
+      },
+      "heat.dat": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "startup": {
+        "bytes": 61301924,
+        "sha256": "9d759b90e78deec85f414fd93b5f50240d8d49e752e41721184ae915d6569e88"
+      }
+    }
+  }
+}

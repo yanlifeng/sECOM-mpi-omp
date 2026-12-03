@@ -1,45 +1,25 @@
-# sECOM CPU OpenMP and MPI
+# sECOM：CPU 上的 OpenMP 与 MPI 并行版
 
-This local research repository starts from the verified v6 Macau Hato development kit. See [BUILD.md](BUILD.md) for build flags, input and launch requirements. `secom-omp-v6` is the immutable 32-thread baseline; campaign evidence is in [validation/](validation/). These are laboratory changes to the supplied code, not an upstream release.
+本仓库从原作者提供的 sECOM 源码和**台风天鸽澳门正压漫滩算例**出发，研究怎样在保留串行数值结果和输出格式的前提下，用多核 CPU 缩短运行时间、降低 MPI 进程内存。它是研究实现，不是上游官方并行发行版。
 
-For new performance reports, use the original same-machine serial executable, the unchanged 4,800-step case and six exact output hashes. Report separate same-revision scaling when available. Include I/O and initialization; do not compare SMT threads to physical cores. Repository: [yanlifeng/sECOM-mpi-omp](https://github.com/yanlifeng/sECOM-mpi-omp).
+**[并行优化总报告（2026-12-03）](docs/SECOM_PARALLEL_RESULTS.md)**：各版改了哪些内核、加速比以谁为分母、哪些文件逐字节一致，以及原始边界为何限制了整场验证。
 
-`main` publishes the accepted MPI/OpenMP line. The immutable accepted MPI
-source is tagged **`secom-mpi-v2-32`** (`ee2f7dd`); the OpenMP/MPI development
-branches, prior tags and `codex/exp-*` experiment branches are retained for
-traceability. Experiment branches are **not** accepted recommendations and
-are not merged merely by being published. The repository includes the 24
-frozen `case20m/input/` files, source, tests and selected validation evidence;
-full simulation-output archives remain outside Git.
+### 结果速览
 
-The OpenMP research branch is `codex/secom-omp64`; the v6 tag and its
-`MANIFEST.json` describe the **original frozen kit**, not a checksum list for
-later edits. [The follow-up experiments](validation/OMP64.md) distinguish
-accepted source, optional machine tuning and unaccepted candidates.
+p3 单节点；除特别注明外，都是同一个 **372 × 479** 网格、**4,800 个内模步**（模拟 80 分钟）的端到端墙钟中位数，含初始化和输出。
 
-The latest verified p3 version is tagged **`secom-omp-v46-64`**, with
-`secom-omp-v44-64` retained as the rollback baseline. On the unchanged Macau
-development case v46 completed in 10.712 seconds at 64 physical cores,
-2.95% less time than fresh same-batch v44 (three independent pairwise wins).
-The 30.39x figure uses the frozen original serial denominator; a new v46
-single-thread performance run was not done. The 40x target is not met.
-See [the 2026-11-19 update](validation/OMP64.md) for the six-file byte equality,
-transient-field checks, cross-date output metadata, and evidence-package audit.
+| 用途 | 版本与布局 | 实测结果 |
+| --- | --- | --- |
+| 单机共享内存 | OpenMP v44，32 线程；v46，64 线程 | **11.884 秒 / 10.712 秒**，分别为冻结原串行的 **27.39× / 30.39×**。两组不是同版本强扩展。 |
+| 32 进程速度基线 | MPI r014，32 MPI × 1 线程 | **12.968 秒**（5 次）；对冻结原串行 **25.11×**，对同日重跑原串行 **24.12×**。 |
+| 降低每进程内存（实验） | 分块 MPI r18，32 MPI × 1 线程 | 同批旧 MPI **13.034 → 12.467 秒**；普通进程峰值约 **254–265 → 35–40 MiB**，rank 0 仍约 **261 MiB**。不作为默认版。 |
 
-The MPI development branch is **`codex/secom-mpi-hybrid`**, based on v46.
-Its row-owned barotropic path supports MPI plus OpenMP. The latest r014
-32 MPI × 1 thread runs took **12.80–13.06 s**, median **12.9677 s** across
-five new interleaved comparisons: **25.105×** versus the original frozen
-serial executable, exceeding the new **24×** target in all five samples.
-The same-day original serial denominator gives **24.124×** at the median
-(not in every sample). Against five fresh previous-MPI controls, the median
-wall time fell **24.67%**. All six public files and twelve 25-field snapshots
-match the original serial byte for byte; snapshots do not mutate solver halos.
-This is not a claim of improvement over the existing OpenMP version.
-See [MPI results and scope](validationmpi/RESULTS.md) and the
-[communication contract](validationmpi/RUNTIME.md). The accepted source
-keeps profiling out of official timing. Nine-field entry packing was rejected;
-directional/epoch-aware communication and paired WAD fields shorten halos
-only on the admitted private path. Multi-rank CHECK independently validates
-its exact integer-key healthy reduction, retaining conservative value
-fallbacks and public-call input halos. The old `secom-mpi-v1-32` tag is retained.
+**正确性范围：** 4,800 步窗口中，上述版本的六个输出文件均与对应原串行逐字节一致。延长到故障前一秒（第 41,339 步）时，p3 原串行已正常结束，r18 同窗口的六文件核对尚未完成。原始输入在第 41,340 步出现边界插值除零；没有把短算例成绩当成完整 71,712 步台风验证，也没有以串并一致代替观测精度。
+
+### 从哪里开始
+
+- **运行和复现：** [构建说明](BUILD.md) · [冻结的 24 个开发输入](case20m/input/) · [MPI 调用及适用条件](validationmpi/RUNTIME.md)。不要直接在输入模板目录运行。
+- **选择代码：** 默认分支保留已验收的 MPI/OpenMP 实现，MPI 标签 `secom-mpi-v2-32`；纯 OpenMP 标签 `secom-omp-v46-64`，回退版 `secom-omp-v44-64`。r18 为单独研究线，本次只发布它的结果，不将其实验源码并入默认分支。
+- **原始证据：** [OpenMP 32 核起点](validation/REPORT.md) · [后续 OpenMP 实验](validation/OMP64.md) · [MPI 配对计时及瞬态回归](validationmpi/RESULTS.md) · [r18 逐次耗时和全部 rank 的峰值](docs/evidence/macau-p3-20261203.json)。
+
+English: CPU parallelization of the Macau Hato barotropic sECOM case. The default branch carries the accepted MPI/OpenMP code. The [results report](docs/SECOM_PARALLEL_RESULTS.md) separates end-to-end speed, per-rank memory and bytewise regression from full-storm or observational validation.
